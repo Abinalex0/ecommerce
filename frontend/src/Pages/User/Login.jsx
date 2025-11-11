@@ -95,12 +95,13 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState(""); // ✅ for feedback message
-  const [isError, setIsError] = useState(false); // ✅ track success/error type
+  const [message, setMessage] = useState(""); 
+  const [isError, setIsError] = useState(false); 
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -113,7 +114,7 @@ export default function Login() {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/users/login",
+        `${API_BASE_URL}/users/login`,
         { email, password },
         { withCredentials: true }
       );
@@ -122,7 +123,6 @@ export default function Login() {
         setMessage("✅ Login successful! Redirecting...");
         setIsError(false);
 
-        // Redirect after a short delay
         setTimeout(() => {
           navigate("/");
         }, 1000);
@@ -143,7 +143,6 @@ export default function Login() {
           Login
         </h2>
 
-        {/* ✅ Feedback Message */}
         {message && (
           <div
             className={`p-3 mb-4 text-center rounded-md ${

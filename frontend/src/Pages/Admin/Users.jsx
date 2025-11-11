@@ -96,22 +96,24 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+
 
 export default function Users() {
   const [users, setUsers] = useState([]);
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
 
-  // 🧭 Fetch all users
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/admin/users", {
+      const res = await axios.get(`${API_BASE_URL}/admin/users`, {
         withCredentials: true,
       });
       setUsers(res.data);
     } catch (err) {
       console.error("Error fetching users:", err);
-      setMessage("❌ Failed to fetch users.");
+      setMessage(" Failed to fetch users.");
       setIsError(true);
       setTimeout(() => setMessage(""), 3000);
     }
@@ -121,16 +123,15 @@ export default function Users() {
     fetchUsers();
   }, []);
 
-  // ⚙️ Toggle user active/deactivated
   const handleToggle = async (id) => {
     try {
       const res = await axios.put(
-        `http://localhost:5000/admin/users/${id}/toggle`,
+        `${API_BASE_URL}/admin/users/${id}/toggle`,
         {},
         { withCredentials: true }
       );
 
-      setMessage(`✅ ${res.data.message}`);
+      setMessage(` ${res.data.message}`);
       setIsError(false);
       fetchUsers();
     } catch (err) {
@@ -146,7 +147,6 @@ export default function Users() {
     <div className="p-6 bg-gray-50 min-h-screen">
       <h1 className="text-2xl font-bold mb-4 text-gray-800">👥 Manage Users</h1>
 
-      {/* ✅ Inline message */}
       {message && (
         <div
           className={`mb-4 p-3 rounded text-center ${

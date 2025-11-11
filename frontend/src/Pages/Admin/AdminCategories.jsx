@@ -1,151 +1,8 @@
 
-// import React, { useEffect, useState } from "react";
-// import axios from "axios";
-
-// const AdminCategories = () => {
-//   const [categories, setCategories] = useState([]);
-//   const [name, setName] = useState("");
-//   const [editId, setEditId] = useState(null);
-
-//   const fetchCategories = () => {
-//     axios
-//       .get("http://localhost:5000/admin/categories", { withCredentials: true })
-//       .then((res) => {
-//         console.log("Fetched categories:", res.data.categories);
-//         setCategories(res.data.categories);
-//       })
-//       .catch((err) => console.log(err));
-//   };
-
-//   useEffect(() => {
-//     fetchCategories();
-//   }, []);
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     if (!name.trim()) return alert("Category name required");
-
-//     if (editId) {
-//       axios
-//         .put(
-//           `http://localhost:5000/admin/categories/${editId}`,
-//           { name },
-//           { withCredentials: true }
-//         )
-//         .then(() => {
-//           setName("");
-//           setEditId(null);
-//           fetchCategories();
-//           alert("Category updated");
-//         })
-//         .catch(() => alert("Update failed"));
-//     } else {
-//       axios
-//         .post(
-//           "http://localhost:5000/admin/categories",
-//           { name },
-//           { withCredentials: true }
-//         )
-//         .then(() => {
-//           setName("");
-//           fetchCategories();
-//           alert("Category added");
-//         })
-//         .catch(() => alert("Add failed"));
-//     }
-//   };
-
-//   const handleDelete = (id) => {
-//     if (!window.confirm("Are you sure?")) return;
-
-//     axios
-//       .delete(`http://localhost:5000/admin/categories/${id}`, {
-//         withCredentials: true,
-//       })
-//       .then(() => {
-//         fetchCategories();
-//         alert("Category deleted");
-//       })
-//       .catch(() => alert("Delete failed"));
-//   };
-
-//   const handleEdit = (id, oldName) => {
-//     setEditId(id);
-//     setName(oldName);
-//   };
-
-//   return (
-//     <div className="p-6">
-//       <h1 className="text-xl font-bold mb-4">Admin Category Management</h1>
-
-//       <form onSubmit={handleSubmit} className="flex gap-2 mb-4">
-//         <input
-//           type="text"
-//           placeholder="Category name"
-//           className="border p-2 rounded w-64"
-//           value={name}
-//           onChange={(e) => setName(e.target.value)}
-//         />
-
-//         <button type="submit" className="bg-blue-500 text-white px-4 rounded">
-//           {editId ? "Update" : "Add"}
-//         </button>
-
-//         {editId && (
-//           <button
-//             onClick={() => {
-//               setEditId(null);
-//               setName("");
-//             }}
-//             className="bg-gray-500 text-white px-4 rounded"
-//             type="button"
-//           >
-//             Cancel
-//           </button>
-//         )}
-//       </form>
-
-//       <table className="w-full border-collapse">
-//         <thead>
-//           <tr className="bg-gray-200">
-//             <th className="border p-2 text-left">Category Name</th>
-//             <th className="border p-2 text-center">Actions</th>
-//           </tr>
-//         </thead>
-
-//         <tbody>
-//           {categories.map((cat) => (
-//             <tr key={cat._id}>
-//               <td className="border p-2">{cat.name}</td>
-//               <td className="border p-2 flex gap-2 justify-center">
-//                 <button
-//                   onClick={() => handleEdit(cat._id, cat.name)}
-//                   className="bg-yellow-500 px-3 text-white rounded"
-//                 >
-//                   Edit
-//                 </button>
-
-//                 <button
-//                   onClick={() => handleDelete(cat._id)}
-//                   className="bg-red-600 px-3 text-white rounded"
-//                 >
-//                   Delete
-//                 </button>
-//               </td>
-//             </tr>
-//           ))}
-//         </tbody>
-//       </table>
-//     </div>
-//   );
-// };
-
-// export default AdminCategories;
-
-
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const AdminCategories = () => {
   const [categories, setCategories] = useState([]);
@@ -159,10 +16,10 @@ const AdminCategories = () => {
 
   const fetchCategories = () => {
     axios
-      .get("http://localhost:5000/admin/categories", { withCredentials: true })
+       .get(`${API_BASE_URL}/admin/categories`, { withCredentials: true })
       .then((res) => setCategories(res.data.categories || []))
       .catch(() => {
-        setMessage("❌ Failed to fetch categories");
+        setMessage(" Failed to fetch categories");
         setIsError(true);
       });
   };
@@ -183,18 +40,18 @@ const AdminCategories = () => {
     try {
       if (editId) {
         await axios.put(
-          `http://localhost:5000/admin/categories/${editId}`,
+          `${API_BASE_URL}/admin/categories/${editId}`,
           { name },
           { withCredentials: true }
         );
-        setMessage("✅ Category updated successfully!");
+        setMessage(" Category updated successfully!");
       } else {
         await axios.post(
-          "http://localhost:5000/admin/categories",
+           `${API_BASE_URL}/admin/categories`,
           { name },
           { withCredentials: true }
         );
-        setMessage("✅ Category added successfully!");
+        setMessage(" Category added successfully!");
       }
 
       setIsError(false);
@@ -202,7 +59,7 @@ const AdminCategories = () => {
       setEditId(null);
       fetchCategories();
     } catch (err) {
-      setMessage("❌ Operation failed");
+      setMessage(" Operation failed");
       setIsError(true);
     } finally {
       setTimeout(() => setMessage(""), 3000);
@@ -211,15 +68,15 @@ const AdminCategories = () => {
 
   const handleDelete = async () => {
     try {
-      await axios.delete(`http://localhost:5000/admin/categories/${deleteId}`, {
+      await axios.delete(`${API_BASE_URL}/admin/categories/${deleteId}`, {
         withCredentials: true,
       });
-      setMessage(`✅ "${deleteName}" deleted successfully`);
+      setMessage(` "${deleteName}" deleted successfully`);
       setIsError(false);
       setShowDeleteModal(false);
       fetchCategories();
     } catch (err) {
-      setMessage("❌ Failed to delete category");
+      setMessage(" Failed to delete category");
       setIsError(true);
     } finally {
       setTimeout(() => setMessage(""), 3000);
@@ -241,7 +98,6 @@ const AdminCategories = () => {
     <div className="p-6 bg-gray-50 min-h-screen">
       <h1 className="text-2xl font-bold mb-6 text-gray-800">📂 Category Management</h1>
 
-      {/* ✅ Feedback Message */}
       {message && (
         <div
           className={`mb-4 p-3 rounded text-center ${
@@ -254,7 +110,6 @@ const AdminCategories = () => {
         </div>
       )}
 
-      {/* ➕ Add/Edit Form */}
       <form
         onSubmit={handleSubmit}
         className="flex flex-wrap gap-2 mb-6 bg-white p-4 rounded-lg shadow"
@@ -288,7 +143,6 @@ const AdminCategories = () => {
         )}
       </form>
 
-      {/* 🧾 Category Table */}
       <table className="w-full border-collapse bg-white shadow rounded-lg overflow-hidden">
         <thead>
           <tr className="bg-gray-100">
@@ -332,7 +186,6 @@ const AdminCategories = () => {
         </tbody>
       </table>
 
-      {/* 🗑️ Delete Confirmation Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 bg-opacity-40 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 w-80 text-center shadow-lg border">

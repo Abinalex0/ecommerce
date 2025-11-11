@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function Nav() {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ export default function Nav() {
 
 useEffect(() => {
   axios
-    .get("http://localhost:5000/users/check-auth", { withCredentials: true })
+   .get(`${API_BASE_URL}/users/check-auth`, { withCredentials: true })
     .then((res) => {
       if (res.data.loggedIn) {
         setUser(res.data.session);
@@ -41,7 +42,7 @@ useEffect(() => {
   const handleSignClick = () => navigate("/login");
 
   const handleLogout = async () => {
-    await axios.post("http://localhost:5000/users/logout", {}, { withCredentials: true });
+    await axios.post(`${API_BASE_URL}/users/logout`, {}, { withCredentials: true });
     setUser(null);
     navigate("/");
   };

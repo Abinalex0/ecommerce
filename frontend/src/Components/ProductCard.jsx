@@ -1,6 +1,7 @@
 
 import React from "react";
 import { useNavigate } from "react-router-dom";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const ProductCard = ({ product }) => {
    const navigate = useNavigate();
@@ -14,7 +15,7 @@ console.log("Product data:", product);
 
       {product.image && (
         <img
-          src={`http://localhost:5000${product.image}`}
+          src={`${API_BASE_URL}${product.image}`}
           alt={product.name}
           className="w-40 h-40 object-cover mx-auto"
         />

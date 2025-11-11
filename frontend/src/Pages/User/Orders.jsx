@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function Orders() {
   const [orders, setOrders] = useState([]);
@@ -12,7 +13,7 @@ function Orders() {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/orders", {
+        const res = await axios.get(`${API_BASE_URL}/orders`, {
           withCredentials: true,
         });
         setOrders(res.data);
@@ -32,7 +33,7 @@ function Orders() {
 
     try {
       await axios.put(
-        `http://localhost:5000/orders/cancel/${selectedOrder}`,
+        `${API_BASE_URL}/orders/cancel/${selectedOrder}`,
         {},
         { withCredentials: true }
       );

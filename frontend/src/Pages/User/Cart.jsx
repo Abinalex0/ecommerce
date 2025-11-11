@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function Cart() {
   const [cart, setCart] = useState(null);
@@ -15,7 +16,7 @@ function Cart() {
   useEffect(() => {
     const fetchCart = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/cart", { withCredentials: true });
+        const res = await axios.get(`${API_BASE_URL}/cart`,  { withCredentials: true });
         setCart(res.data);
       } catch (err) {
         console.error(" Error fetching cart:", err);
@@ -40,8 +41,8 @@ function Cart() {
 
       const endpoint =
         action === "increase"
-          ? "http://localhost:5000/cart/add"
-          : "http://localhost:5000/cart/remove";
+         ? `${API_BASE_URL}/cart/add`
+          : `${API_BASE_URL}/cart/remove`;
 
       const updatedItems = cart.items.map((i) =>
         i.productId === productId
@@ -58,7 +59,7 @@ function Cart() {
 
       await axios.post(endpoint, { userId, productId }, { withCredentials: true });
 
-      const res = await axios.get("http://localhost:5000/cart", { withCredentials: true });
+      const res = await axios.get(`${API_BASE_URL}/cart`,  { withCredentials: true });
       setCart(res.data);
     } catch (err) {
       console.error("Error updating cart:", err);
@@ -69,7 +70,7 @@ function Cart() {
   const handlePlaceOrder = async () => {
     try {
       setMessage("⌛ Placing your order...");
-      const res = await axios.post("http://localhost:5000/orders/place", {}, { withCredentials: true });
+     await axios.post(`${API_BASE_URL}/orders/place`, {}, { withCredentials: true });
 
       setMessage(" Order placed successfully!");
       setTimeout(() => navigate("/orders"), 1000);

@@ -156,26 +156,26 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
 
-  // 🧱 For Delete Confirmation Modal
   const [showConfirm, setShowConfirm] = useState(false);
   const [selectedOrderId, setSelectedOrderId] = useState(null);
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/admin/orders", {
+       const res = await axios.get(`${API_BASE_URL}/admin/orders`, {
           withCredentials: true,
         });
         setOrders(res.data.orders);
       } catch (error) {
         console.log("Error fetching orders:", error);
-        setMessage("❌ Failed to load orders.");
+        setMessage(" Failed to load orders.");
         setIsError(true);
       }
     };
@@ -186,7 +186,7 @@ export default function AdminOrders() {
   const handleStatusChange = async (orderId, newStatus) => {
     try {
       await axios.put(
-        `http://localhost:5000/admin/orders/${orderId}`,
+        `${API_BASE_URL}/admin/orders/${orderId}`,
         { status: newStatus },
         { withCredentials: true }
       );
@@ -195,27 +195,25 @@ export default function AdminOrders() {
         prev.map((o) => (o._id === orderId ? { ...o, status: newStatus } : o))
       );
 
-      setMessage(`✅ Order marked as ${newStatus}`);
+      setMessage(` Order marked as ${newStatus}`);
       setIsError(false);
       setTimeout(() => setMessage(""), 3000);
     } catch (err) {
       console.error("Error updating status:", err);
-      setMessage("❌ Failed to update order status.");
+      setMessage(" Failed to update order status.");
       setIsError(true);
       setTimeout(() => setMessage(""), 3000);
     }
   };
 
-  // 🧾 Open modal
   const confirmDelete = (orderId) => {
     setSelectedOrderId(orderId);
     setShowConfirm(true);
   };
 
-  // 🗑️ Delete order
   const handleDeleteOrder = async () => {
     try {
-      await axios.delete(`http://localhost:5000/admin/orders/${selectedOrderId}`, {
+       await axios.delete(`${API_BASE_URL}/admin/orders/${selectedOrderId}`, {
         withCredentials: true,
       });
       setOrders((prev) => prev.filter((o) => o._id !== selectedOrderId));
@@ -226,7 +224,7 @@ export default function AdminOrders() {
       setTimeout(() => setMessage(""), 3000);
     } catch (err) {
       console.error("Error deleting order:", err);
-      setMessage("❌ Failed to delete order.");
+      setMessage(" Failed to delete order.");
       setIsError(true);
       setShowConfirm(false);
       setTimeout(() => setMessage(""), 3000);
@@ -237,7 +235,6 @@ export default function AdminOrders() {
     <div className="bg-white p-6 rounded shadow min-h-screen relative">
       <h1 className="text-2xl font-bold mb-4">📦 Orders Management</h1>
 
-      {/* ✅ Inline Feedback Message */}
       {message && (
         <div
           className={`mb-4 p-3 rounded text-center ${
@@ -316,7 +313,6 @@ export default function AdminOrders() {
         </tbody>
       </table>
 
-      {/* 🧱 Confirmation Modal */}
       {showConfirm && (
         <div className="fixed inset-0 bg-opacity-40 flex items-center justify-center z-50">
           <div className="bg-white p-6 rounded-lg shadow-lg w-80 text-center border">

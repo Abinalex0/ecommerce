@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useSearchParams } from "react-router-dom";
 import ProductCard from "../Components/ProductCard";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
@@ -18,7 +19,7 @@ const ProductList = () => {
         setLoading(true);
 
         // let url = "http://localhost:5000/products?";
-          let url = "http://localhost:5000/products?";
+         let url = `${API_BASE_URL}/products?`;
         const params = [];
 
         if (search) params.push(`search=${encodeURIComponent(search)}`);
@@ -44,7 +45,7 @@ const ProductList = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/categories")
+      .get(`${API_BASE_URL}/categories`)
       .then((res) => {
         console.log(" CATEGORIES:", res.data);
         const catNames = res.data.map((c) => c.name || c);

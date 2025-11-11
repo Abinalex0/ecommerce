@@ -66,6 +66,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -84,12 +85,11 @@ const AdminLogin = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/admin/login",
+       `${API_BASE_URL}/admin/login`,
         { email, password },
         { withCredentials: true }
       );
 
-      // ✅ Success feedback
       setMessage("✅ Login successful! Redirecting...");
       setIsError(false);
 
@@ -97,7 +97,6 @@ const AdminLogin = () => {
         navigate("/admin");
       }, 1000);
     } catch (err) {
-      // ❌ Error feedback
       setIsError(true);
       setMessage(err.response?.data?.message || "❌ Login failed. Please try again.");
     } finally {
@@ -115,7 +114,6 @@ const AdminLogin = () => {
           Admin Login
         </h2>
 
-        {/* ✅ Feedback Box */}
         {message && (
           <div
             className={`mb-4 text-center p-3 rounded-md ${

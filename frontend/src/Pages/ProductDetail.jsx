@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function ProductDetail() {
   const { id } = useParams();
@@ -15,7 +16,7 @@ function ProductDetail() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/products/${id}`);
+         const res = await axios.get(`${API_BASE_URL}/products/${id}`);
         setProduct(res.data);
       } catch (err) {
         console.error(" Error fetching product:", err);
@@ -30,7 +31,7 @@ function ProductDetail() {
   const handleAddToCart = async () => {
     try {
       await axios.post(
-        "http://localhost:5000/cart/add",
+        `${API_BASE_URL}/cart/add`,
         {
           productId: product._id,
           name: product.name,
@@ -72,7 +73,7 @@ function ProductDetail() {
     <div className="max-w-6xl mx-auto mt-20 p-6 flex flex-col md:flex-row gap-10 bg-white shadow rounded-2xl">
       <div className="flex-1">
         <img
-          src={`http://localhost:5000${product.image}`}
+          src={`${API_BASE_URL}${product.image}`}
           alt={product.name}
           className="w-full h-[510px] object-cover rounded-xl shadow-sm"
         />

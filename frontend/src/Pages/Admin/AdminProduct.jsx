@@ -186,6 +186,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function AdminProducts() {
   const [products, setProducts] = useState([]);
@@ -200,7 +201,7 @@ export default function AdminProducts() {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/admin/products", {
+     const res = await axios.get(`${API_BASE_URL}/admin/products`, {
         withCredentials: true,
       });
       setProducts(res.data.products || []);
@@ -214,7 +215,7 @@ export default function AdminProducts() {
 
   const fetchCategories = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/admin/categories", {
+      const res = await axios.get(`${API_BASE_URL}/admin/categories`, {
         withCredentials: true,
       });
       setCategories(res.data.categories || []);
@@ -236,7 +237,8 @@ export default function AdminProducts() {
 
   const deleteProduct = async () => {
     try {
-      await axios.delete(`http://localhost:5000/admin/products/${productToDelete._id}`, {
+           await axios.delete(`${API_BASE_URL}/admin/products/${productToDelete._id}`, {
+
         withCredentials: true,
       });
       setMessage("✅ Product deleted successfully.");
@@ -278,7 +280,7 @@ export default function AdminProducts() {
     }
 
     try {
-      await axios.put(`http://localhost:5000/admin/products/${id}`, updatedFields, {
+      await axios.put(`${API_BASE_URL}/admin/products/${id}`, updatedFields, {
         withCredentials: true,
       });
       setShowEditModal(false);
