@@ -332,8 +332,8 @@ export default function AdminProducts() {
                 className="border rounded-xl p-5 shadow-sm bg-gray-100 hover:shadow-md transition"
               >
                 {p.image && (
-                  <img
-                    src={`http://localhost:5000${p.image}`}
+                 <img src={`${API_BASE_URL}${p.image}`} 
+
                     alt={p.name}
                     className="w-full h-40 rounded-lg mb-3 object-cover"
                   />

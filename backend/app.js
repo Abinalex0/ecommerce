@@ -117,13 +117,22 @@ app.use(
   })
 );
 
-app.use("/users", userRoutes);
-app.use("/admin", adminRoutes);
-app.use("/products", productRoutes);
-app.use("/categories", categoryRoutes);
-app.use("/cart", cartRoutes);
-app.use("/orders", orderRoutes);
-app.use("/refunds", refundRoutes);
+// app.use("/users", userRoutes);
+// app.use("/admin", adminRoutes);
+// app.use("/products", productRoutes);
+// app.use("/categories", categoryRoutes);
+// app.use("/cart", cartRoutes);
+// app.use("/orders", orderRoutes);
+// app.use("/refunds", refundRoutes);
+
+app.use("/api/users", userRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/cart", cartRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/refunds", refundRoutes);
+
 
 app.get("/", (req, res) => {
   res.send("✅ Backend server is running...");

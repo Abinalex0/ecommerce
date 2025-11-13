@@ -121,11 +121,12 @@ function Cart() {
           key={item.productId}
           className="flex items-center gap-6 border-b py-4 hover:bg-gray-50 transition"
         >
-          <img
-            src={`http://localhost:5000${item.image}`}
-            alt={item.name}
-            className="w-24 h-24 object-cover rounded-md"
-          />
+        <img
+  src={`${API_BASE_URL}${item.image}`}
+  alt={item.name}
+  className="w-24 h-24 object-cover rounded-md"
+/>
+
 
           <div className="flex-1">
             <h2 className="font-semibold text-gray-800">{item.name}</h2>
